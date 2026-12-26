@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 const require = createRequire(import.meta.url);
@@ -33,3 +33,5 @@ const html = read('src/index.html')
   .replace('/*styles*/', () => css)
   .replace('/*bundle*/', () => result.outputFiles[0].text);
 writeFileSync('SAARTHI.html', html);
+mkdirSync('public', { recursive: true });
+writeFileSync('public/index.html', html);
