@@ -1,0 +1,16 @@
+{
+  "name": "saarthi-cooperative-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/controller.mjs",
+  "bin": {"saarthi-agent": "./src/agent.mjs"},
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test", "bench": "node bench.mjs", "build": "node build.mjs"},
+  "devDependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
+    "esbuild": "0.28.2",
+    "three": "0.170.0"
+  }
+}

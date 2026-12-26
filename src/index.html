@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAARTHI • Cooperative driving lab</title><style>/*styles*/</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="logo"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M2 35 15 5h4l-8 30zm36 0L25 5h-4l8 30z" fill="#ffb147"/><path d="M20 35v-9m0-5v-6m0-4V7" stroke="white" stroke-width="2.6"/></svg>SAARTHI</div>
+<span class="subtitle">Cooperative driving lab</span>
+<div class="spacer"></div><span class="lab"><i></i> Simulation</span>
+<button id="guide" class="plain"><span data-icon="help"></span> Guide</button>
+</div></header>
+<main class="wrap">
+<section class="heading">
+<div><div class="cap">Test scenario</div><button class="title" id="choose"><span id="title"></span><span data-icon="down"></span></button>
+<div id="location"></div></div>
+<div class="tools"><div class="seg" id="modes"><button data-mode="driver">Driver only</button><button data-mode="local">Local sensors</button><button data-mode="cooperative">SAARTHI</button></div>
+<button class="square" id="tune" title="Adjust test conditions" aria-label="Adjust test conditions"><span data-icon="tune"></span></button></div>
+</section>
+<div class="grid">
+<section class="panel road">
+<div id="scene"><canvas id="world"></canvas><canvas id="fallback" hidden></canvas><div id="markers"></div>
+<div class="views"><button id="view"><span data-icon="camera"></span><span id="viewText">Overhead</span></button></div>
+<span class="sceneLabel" id="status">Ready</span><div id="outcome" hidden></div>
+</div>
+<div class="player">
+<button id="play" class="primary"></button>
+<button class="plain" id="reset" title="Restart" aria-label="Restart"><span data-icon="reset"></span></button>
+<div class="time" id="clock"></div>
+<div class="track"><input type="range" aria-label="Replay time" id="scrub" min="0" step="1" value="0"><i id="pin" title="Lead brakes"></i></div>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div></section>
+<aside class="panel instrument">
+<div class="spread"><div class="cap">Driver display</div><div id="vehicle"></div></div>
+<div class="dial"><svg viewBox="0 0 280 146"><path id="bgArc"/><path id="arc"/><g id="ticks"></g></svg>
+<div class="readout"><strong id="kph"></strong><small>km/h</small></div></div>
+<div class="alert" id="alert"></div>
+<div class="measures"><div><span id="gapName">Front gap</span><b id="gap"></b></div><div><span>Brake demand</span><b id="demand"></b></div></div>
+<div class="spread link"><span data-icon="signal"></span><span id="link"></span><div class="spacer"></div><button class="plain" id="inspect">Packets <span data-icon="next"></span></button></div>
+</aside>
+<section class="panel results">
+<div class="spread"><h2>Outcome comparison</h2><button class="plain" id="export"><span data-icon="download"></span> Export CSV</button></div>
+<div class="over"><table><thead><tr><th>Controller</th><th>First request</th><th>Min. gap</th><th>Result</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div id="insight"></div></section>
+<section class="panel events"><div class="spread"><h2>Event log</h2><span id="stamp"></span></div><div id="events"></div></section>
+</div>
+<footer><span>Research prototype · Synthetic telemetry · Virtual controls only</span><button id="methods" class="plain">Model &amp; sources <span data-icon="next"></span></button></footer>
+</main>
+<dialog id="dialog"><div class="spread"><h2 id="dialogTitle"></h2><button class="plain" id="close" aria-label="Close"><span data-icon="close"></span></button></div><div id="body"></div></dialog>
+<script>/*bundle*/</script></body></html>
